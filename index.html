@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Todo List — Revnik9z</title>
+<style>body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0d1117;color:#e6edf3;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px}main{max-width:560px;width:100%}h1{text-align:center}.sub{color:#9da7b3;text-align:center}.row{display:flex;gap:8px}input[type=text]{flex:1;background:#161b22;border:1px solid #30363d;color:#e6edf3;border-radius:8px;padding:12px;font-size:16px}button{background:#238636;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:16px;cursor:pointer}ul{list-style:none;padding:0;margin-top:20px}li{display:flex;align-items:center;gap:10px;background:#161b22;border:1px solid #30363d;border-radius:8px;padding:12px;margin-bottom:8px}li.done span{text-decoration:line-through;color:#9da7b3}li span{flex:1;word-break:break-word}li input{width:18px;height:18px}.del{background:#da3633;padding:6px 12px;font-size:14px}#count{color:#9da7b3}a{color:#58a6ff;text-decoration:none}footer{margin-top:32px;color:#9da7b3;font-size:14px}</style>
+</head><body><main>
+<h1>✅ Todo List</h1><p class="sub">Suas tarefas ficam salvas no navegador.</p>
+<div class="row"><input id="input" type="text" placeholder="Digite uma tarefa…" onkeydown="if(event.key==='Enter')addTask()"><button onclick="addTask()">Adicionar</button></div>
+<p id="count"></p>
+<ul id="list"></ul>
+<button onclick="clearDone()" style="background:#21262d;color:#e6edf3">Limpar concluídas</button>
+</main><footer><a href="https://github.com/Revnik9z">Revnik9z</a></footer>
+<script>
+const KEY='revnik9z-todos';
+let todos=JSON.parse(localStorage.getItem(KEY)||'[]');
+function save(){localStorage.setItem(KEY,JSON.stringify(todos))}
+function render(){
+ const ul=document.getElementById('list');ul.innerHTML='';
+ todos.forEach((t,i)=>{
+  const li=document.createElement('li');if(t.done)li.className='done';
+  const cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=()=>{todos[i].done=cb.checked;save();render()};
+  const sp=document.createElement('span');sp.textContent=t.text;
+  const del=document.createElement('button');del.className='del';del.textContent='Excluir';del.onclick=()=>{todos.splice(i,1);save();render()};
+  li.append(cb,sp,del);ul.appendChild(li);
+ });
+ const done=todos.filter(t=>t.done).length;
+ document.getElementById('count').textContent=todos.length?done+' de '+todos.length+' concluída(s)':'Nenhuma tarefa ainda.';
+}
+function addTask(){
+ const inp=document.getElementById('input');const text=inp.value.trim();
+ if(!text)return;todos.push({text,done:false});inp.value='';save();render();inp.focus();
+}
+function clearDone(){todos=todos.filter(t=>!t.done);save();render()}
+render();
+</script></body></html>
