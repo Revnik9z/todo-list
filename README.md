@@ -1,8 +1,16 @@
+<div align="center">
+
 # ✅ Todo List
 
 A clean, fast todo list that helps you organize your day — with priorities, filters, search and automatic saving in your browser.
 
-🔗 **Live demo:** https://revnik9z.github.io/todo-list/
+[![Live Demo](https://img.shields.io/badge/Live_Demo-revnik9z.github.io-181717?style=flat-square)](https://revnik9z.github.io/todo-list/)
+[![GitHub](https://img.shields.io/badge/GitHub-Revnik9z-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Revnik9z/todo-list)
+[![Instagram](https://img.shields.io/badge/Instagram-diones._santos-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://instagram.com/diones._santos)
+
+</div>
+
+---
 
 ## Features
 
@@ -32,6 +40,9 @@ Or try it online right now: https://revnik9z.github.io/todo-list/
 - **CSS** — custom dark theme, no frameworks
 - **JavaScript** — vanilla JS, no dependencies, localStorage for persistence
 
+---
+
 ## Author
 
-**Diones · Revnik9z** — https://github.com/Revnik9z
+
+**Diones · Revnik9z · Brazil** — [Instagram](https://instagram.com/diones._santos) · [GitHub](https://github.com/Revnik9z)
